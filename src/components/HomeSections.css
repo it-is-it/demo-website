@@ -1,0 +1,149 @@
+.cards-wrap {
+  display: grid;
+  grid-template-rows: auto; /* dots will be absolutely positioned */
+  width: 100%;
+  position: relative; /* anchor for absolute dots */
+}
+.home-sections .section {
+  padding: 48px 0;
+}
+.home-sections .section.alt {
+  background: #f7f7f7;
+}
+.section-title {
+  font-weight: 800;
+  font-size: 22px;
+  margin: 0 0 26px;
+  text-align: center;
+  display: block; /* keep heading flow */
+}
+
+/* centered thin accent line under section titles */
+.section-title::after {
+  content: "";
+  display: block;
+  height: 3px;
+  background: #f0c419; /* accent color */
+  border-radius: 2px;
+  width: 100%; /* span entire container width */
+  margin: 10px 0 0; /* align with container */
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0 auto 8px; /* center grid inside container and keep dots close */
+  max-width: 1024px; /* constrain so the 3 cards sit centered */
+}
+.card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.card-title {
+  margin: 8px 8px 6px 8px;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+}
+.card .thumb {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card .thumb .badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: #f0c419;
+  color: #111;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 3px 8px;
+}
+.card figcaption {
+  padding: 0 12px 12px;
+}
+.card p {
+  margin: 8px 0 0;
+  color: #555;
+  font-size: 14px;
+}
+.cards-wrap .dots {
+  position: absolute;
+  left: 50%;
+  bottom: -20px; /* place just below cards grid */
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+/* add extra bottom padding on the first white section to make room for dots */
+.home-sections .container.section {
+  padding-bottom: 64px;
+}
+.home-sections .dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cfcfcf;
+  border: none;
+  cursor: pointer;
+}
+.home-sections .dots .dot.active {
+  background: #7a7a7a;
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.bullets .icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: #f0c419;
+  color: #111;
+  border-radius: 4px;
+  margin-right: 8px;
+  font-weight: 800;
+}
+.video-frame {
+  position: relative;
+  padding-top: 56.25%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+}
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}
